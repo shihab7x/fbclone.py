@@ -1,0 +1,111 @@
+#====={SHIHAB}=====#
+#====={DATA/WIFI WORKING}_______
+#====={FROM BANGLADESH}____________
+
+import os, sys, time, json, random, re, string, platform, base64, uuid
+from datetime import date, datetime
+from time import sleep
+
+# Dependency updates and imports
+try:
+    import requests
+    from concurrent.futures import ThreadPoolExecutor as ThreadPool
+    import mechanize
+    from bs4 import BeautifulSoup
+    from requests.exceptions import ConnectionError
+except ModuleNotFoundError:
+    os.system('pip install mechanize requests futures bs4 > /dev/null')
+    os.system('pip install bs4')
+
+# Color codes
+P = '\x1b[1;97m' # White
+M = '\x1b[1;91m' # Red
+H = '\x1b[1;92m' # Green
+K = '\x1b[1;93m' # Yellow
+B = '\x1b[1;94m' # Blue
+U = '\x1b[1;95m' # Purple
+O = '\x1b[1;96m' # Cyan
+N = '\x1b[0m'    # Reset
+
+# Global variables
+loop = 0
+oks = []
+cps = []
+
+# Terminal clear function with SHIHAB branding
+def clear():
+    os.system('clear')
+    print(logo)
+
+# Animated text function
+class jalan:
+    def __init__(self, z):
+        for e in z + "\n":
+            sys.stdout.write(e)
+            sys.stdout.flush()
+            time.sleep(0.009)
+
+# Logo design with SHIHAB name
+logo = (f"""
+{H}   _______  _    _  _________  _    _           ____  
+{H}  (  ____ \( )  ( |\__   __/( )  ( )   /|   |  |  _ \ 
+{H}  | (    \/| (__) |   ) (   | (__) |  / |   |  | |_) )
+{H}  | (_____ |  __  |   | |   |  __  | / _ |   |  |  _ < 
+{H}  (_____  )| (  ) |   | |   | (  ) |/ ___ |  |  | |_) )
+{H}        ) || (  ) |   | |   | (  ) / /   |  |  |  __/ 
+{H}  /\____) || )  ( |___) (___| )  ( / /    |  |  | |    
+{H}  \_______)|/    \|\_______/|/    \/      |_/  |_|    
+                                                        
+{M} ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+{H} [✓] CREATED BY   :  SHIHAB (BOSS)
+{H} [✓] TOOL TYPE    :  FILE CLONING
+{H} [✓] STATUS       :  PREMIUM / FREE
+{M} ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━""")
+
+# Method to check active/inactive apps
+def cek_apk(session, coki):
+    # logic for active apps
+    w = session.get("https://mbasic.facebook.com/settings/apps/tabbed/?tab=active", cookies={"cookie": coki}).text
+    sop = BeautifulSoup(w, "html.parser")
+    x = sop.find("form", method="post")
+    if x:
+        game = [i.text for i in x.find_all("h3")]
+        if len(game) == 0:
+            print(f'\r{N}[{M}!{N}] {M}No Active Apk found{N}')
+        else:
+            print(f'\r[ ] {U}Your Active Apps:{P}')
+            for i in range(len(game)):
+                print(f"\r{N}[{i+1}] {game[i]}")
+
+# User agent list generation
+ugen = []
+for x in range(10000):
+    aa='Mozilla/5.0 (Linux; Android'
+    b=random.choice(['6','7','8','9','10','11','12','13'])
+    g='AppleWebKit/537.36 (KHTML, like Gecko) Chrome/'
+    h=random.randrange(73,100)
+    i='0'
+    j=random.randrange(4200,4900)
+    k=random.randrange(40,150)
+    l='Mobile Safari/537.36'
+    full_ua = f'{aa} {b}; {g}{h}.{i}.{j}.{k} {l}'
+    ugen.append(full_ua)
+
+# Main menu
+def main_menu():
+    clear()
+    print(f"{H} [1] File Cloning")
+    print(f"{H} [2] Check Results")
+    print(f"{H} [0] Exit")
+    print(f"{M} ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
+    choice = input(f"{H} [?] Select Option : ")
+    if choice == '1':
+        print(f"{H} [✓] Starting SHIHAB Cloning System...")
+        # Add your cloning logic here
+    elif choice == '2':
+        print(f"{H} [✓] Showing OK/CP Results...")
+    else:
+        sys.exit()
+
+if __name__ == "__main__":
+    main_menu()
